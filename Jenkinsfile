@@ -36,7 +36,7 @@ pipeline {
         stage('Build (reactor)') {
             // One command builds BOTH modules in dependency order.
             steps {
-                sh "mvn ${MAVEN_ARGS} clean install -DskipTests"
+                sh "mvn ${MAVEN_ARGS} clean compile"
             }
         }
 
