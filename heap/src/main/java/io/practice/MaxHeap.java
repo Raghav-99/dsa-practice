@@ -23,8 +23,14 @@ public class MaxHeap
       remove(arr, 8);
     }
     
+    static int extractMax(List<Integer> arr) {
+      int v = arr.get(0);
+      remove(arr,0);
+      return v;
+    }
+
     // imp observation: removing an arbitrary node could lead to either parent or child conflict
-    // so siftup or siftup down accordingly 
+    // so siftup or siftdown accordingly 
     static void remove(List<Integer> arr, int k) {
       if(k < arr.size() && k >= 0)
       {
@@ -77,24 +83,24 @@ public class MaxHeap
 
     static void buildMaxHeap(List<Integer> arr) {
       for (int i = arr.size()/2-1; i>=0; i--) {
-        heapify(arr,i);
+        heapify(arr,i,arr.size());
       }
       System.out.println("heap valid? -: "+validMaxHeap(arr, new LinkedList<>(List.of(0))));
     }
 
-    static void heapify(List<Integer> arr, int i) {
-      if(i >= arr.size()/2) return;
+    private static void heapify(List<Integer> arr, int i, int n) {
+      if(i >= n/2) return;
       int max = i;
       int l=2*i+1, r=2*i+2;
-      if(l < arr.size() && arr.get(l) > arr.get(max)) {
+      if(l < n && arr.get(l) > arr.get(max)) {
         max = l;
       }
-      if(r < arr.size() && arr.get(r) > arr.get(max)) {
+      if(r < n && arr.get(r) > arr.get(max)) {
         max = r;
       }
       if(max != i) {
         swap(arr, max, i);
-        heapify(arr, max);
+        heapify(arr, max, n);
       }
     }
 
@@ -118,5 +124,14 @@ public class MaxHeap
       int tmp = arr.get(f);
       arr.set(f, arr.get(t));
       arr.set(t, tmp);
+    }
+
+    static void heapsort(List<Integer> arr) {
+      buildMaxHeap(arr);
+      
+      for(int i=0; i<arr.size(); i++) {
+        swap(arr, 0, arr.size()-i-1);
+        heapify(arr, 0, arr.size()-i-1);
+      }
     }
 }
