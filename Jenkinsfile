@@ -17,7 +17,9 @@ pipeline {
         buildDiscarder(logRotator(numToKeepStr: '3'))
         timeout(time: 30, unit: 'MINUTES')
     }
-
+    tools {
+        maven 'mvn3.9.16'
+    }
     environment {
         // -B batch mode (no color/progress spam), skip Maven update check noise
         MAVEN_ARGS = '-B -ntp'
