@@ -177,6 +177,7 @@
     <module>heap</module>
         
     <module>problems</module>
+    <module>graphs</module>
       
   </modules>
   
