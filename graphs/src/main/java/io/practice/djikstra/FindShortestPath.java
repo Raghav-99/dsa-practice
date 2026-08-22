@@ -12,13 +12,14 @@ import java.util.List;
 // inputs:
 // graph: adjacency list depecting a graph of connected nodes
 // weight: adjacency list depecting weight[i][j] for a node i and edge j
+// s: arbitrary source vertex
 
-// returns shortest path to vertex z
+// returns: shortest path to vertex z
 class FindShortestPath {
     static int solve(List<List<Integer>> graph, List<List<Integer>> weights, int s, int z) {
-        if(z < 0 || z >= graph.size()) return -1;
+        if(s < 0 || s >= graph.size() || z < 0 || z >= graph.size()) return -1;
 
-        int[] sp = new int[graph.size()], pred = new int[graph.size()];
+        int[] sp = new int[graph.size()];
         Arrays.fill(sp, 0, sp.length, Integer.MAX_VALUE);
         sp[s]=0;
         // init the spMap and vertices in pq
@@ -32,20 +33,22 @@ class FindShortestPath {
 
         while(!heap.isEmpty()) {
             int u = SpPriorityQueue.extractMin(heap, sp, indexes); // min(sp[u])
+            // break cuz of invariant
+            if (u == z) {
+                break;
+            }
             // relax edges from u
             for (int vidx = 0; vidx < weights.get(u).size(); vidx++) {
                 int d = sp[u] + weights.get(u).get(vidx);
                 int v = graph.get(u).get(vidx); // the actual vertex v adjacent to u
                 // update sp[v] iff the current sp to v is greater than d
                 if(d < sp[v]) {
-                    // pred[v] = u;
                     sp[v] = d;
-                    SpPriorityQueue.heapify(heap, sp, indexes.get(v), indexes); // todo: fix this after sp[v] gets changed
+                    SpPriorityQueue.heapify(heap, sp, indexes.get(v), indexes);
                 }
             }
-            if(sp[u] == Integer.MAX_VALUE) return -1;
         }
-        return sp[z];
+        return sp[z] == Integer.MAX_VALUE ? -1 : sp[z];
     }
 
     
@@ -79,7 +82,6 @@ class FindShortestPath {
             int u = q.get(0);
             swap(q, 0, q.size()-1, indexes);
             q.removeLast();
-            // indexes.removeLast();
             siftDown(q, 0, spMap, indexes);
             return u;
         }
